@@ -1,0 +1,113 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Segoe UI', sans-serif;
+    background: radial-gradient(circle at top, #192b52, #070b18 70%);
+    color: white;
+    transition: 0.4s;
+}
+
+.clock-container {
+    width: 90%;
+    max-width: 550px;
+    padding: 40px 30px;
+    text-align: center;
+    border: 1px solid #344b70;
+    border-radius: 25px;
+    background: rgba(15, 28, 53, 0.8);
+    box-shadow: 0 0 35px rgba(0, 225, 255, 0.15);
+}
+
+.top-bar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    color: #00eaff;
+    letter-spacing: 3px;
+    font-size: 12px;
+}
+
+.live-dot {
+    width: 9px;
+    height: 9px;
+    background: #00ff9d;
+    border-radius: 50%;
+    box-shadow: 0 0 12px #00ff9d;
+    animation: blink 1s infinite;
+}
+
+#themeBtn {
+    margin-left: auto;
+    padding: 8px 12px;
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 17px;
+}
+
+.greeting {
+    margin-top: 45px;
+    color: #b5c8e9;
+    font-size: 20px;
+}
+
+#clock {
+    margin: 15px 0;
+    font-size: clamp(42px, 10vw, 65px);
+    color: #00eaff;
+    text-shadow: 0 0 10px #00eaff,
+                 0 0 30px #008cff;
+    letter-spacing: 4px;
+}
+
+.date {
+    color: #b4c2dc;
+    font-size: 16px;
+}
+
+.bottom {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 55px;
+    padding-top: 20px;
+    border-top: 1px solid #344b70;
+    color: #7f9bbf;
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+@keyframes blink {
+    50% {
+        opacity: 0.3;
+    }
+}
+
+/* Light mode */
+body.light {
+    background: linear-gradient(135deg, #dceeff, #ffffff);
+    color: #102b50;
+}
+
+body.light .clock-container {
+    background: rgba(255, 255, 255, 0.9);
+    border-color: #b7d5f5;
+}
+
+body.light #clock {
+    color: #0879c9;
+    text-shadow: 0 0 12px #70caff;
+}
+
+body.light .greeting,
+body.light .date {
+    color: #345574;
+}
